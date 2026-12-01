@@ -1,0 +1,293 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>店のページが「どこの店でもない」の正体を数える｜記事の見本</title>
+<meta name="description" content="自分の店のページの文章を貼ると、店名を他店に差し替えてもそのまま通る文が何割あるかを数えます。通信はしません。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f7f9f8;color:#17282a;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.8;font-size:16px}
+.w{max-width:860px;margin:0 auto;padding:0 18px}
+header{background:#17282a;color:#fff;padding:40px 0 34px}
+header h1{font-size:25px;line-height:1.5}
+header p{margin-top:12px;font-size:15px;color:#bcd4d0}
+.pill{display:inline-block;background:#2fb39a;color:#07201c;font-size:12px;font-weight:700;border-radius:999px;padding:3px 12px;margin-bottom:14px}
+section{background:#fff;border:1px solid #dde8e6;border-radius:14px;padding:22px;margin:22px 0}
+h2{font-size:19px;margin-bottom:12px}
+h3{font-size:15px;margin:18px 0 8px;color:#2b4c48}
+p.note{font-size:13.5px;color:#55706d;margin-top:8px}
+textarea{width:100%;min-height:200px;border:1px solid #cfe0dd;border-radius:10px;padding:12px;font:inherit;font-size:14.5px;line-height:1.75;resize:vertical}
+input[type=text]{width:100%;border:1px solid #cfe0dd;border-radius:10px;padding:10px 12px;font:inherit;font-size:15px}
+button{background:#17282a;color:#fff;border:0;border-radius:9px;padding:13px 26px;font:inherit;font-size:16px;cursor:pointer;margin-top:12px}
+button.sub{background:#fff;color:#17282a;border:1px solid #17282a;margin-left:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:16px}
+.card{border:2px solid #cfe3df;border-radius:12px;padding:13px 15px;background:#fbfdfc}
+.card .n{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.card .l{font-size:12.5px;color:#55706d}
+.card.ok{border-color:#2fb39a;background:#f0fbf8}
+.card.warn{border-color:#d79b00;background:#fff9ec}
+.card.stop{border-color:#c0392b;background:#fdeeec}
+ul{list-style:none}
+li{padding:7px 0 7px 18px;position:relative;font-size:14.5px;border-bottom:1px dotted #e3ecea}
+li:before{content:"";position:absolute;left:0;top:17px;width:8px;height:1px;background:#8fb3ad}
+li.bad:before{background:#c0392b}
+li.good:before{background:#2fb39a}
+.go{display:inline-block;background:#fdeeec;border:1px solid #e8b4ae;border-radius:6px;padding:1px 7px;font-size:13px;font-weight:700;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}
+th,td{border:1px solid #dde8e6;padding:8px 10px;text-align:left}
+th{background:#eef5f3;font-size:13px}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:22px;height:22px;border-radius:5px;border:1px solid #0002;vertical-align:-5px;margin-right:4px}
+iframe{width:100%;height:560px;border:1px solid #dde8e6;border-radius:10px;background:#fff}
+footer{padding:30px 0 60px;font-size:12.5px;color:#55706d;text-align:center}
+a{color:#1f7a68}
+.hide{display:none}
+</style></head><body>
+<header><div class="w">
+<span class="pill">通信しません・入力はこの画面の外に出ません</span>
+<h1>あなたの店のページは、店名を他店に差し替えても<br>そのまま通ってしまう文が何割ありますか</h1>
+<p>AIやテンプレで作った店のページが「どこの店でもない」と感じる理由を、数で出します。<br>文章を貼って押すだけです。会員登録も送信もありません。</p>
+</div></header>
+
+<div class="w">
+
+<section>
+<h2>1. 自分の店のページを点検する</h2>
+<p class="note">いま公開している店のページ（または作りかけのもの）の文章を、まるごと貼ってください。HTMLのままでも大丈夫です。タグは落として数えます。下に入っているのは、どこにでもある書き方で作った架空の見本です。</p>
+<textarea id="ta"></textarea>
+<div>
+<button id="go">点検する</button>
+<button class="sub" id="reset">見本の文に戻す</button>
+</div>
+<div id="kekka" class="hide"></div>
+</section>
+
+<section>
+<h2>2. 雰囲気の3語から配色を決める</h2>
+<p class="note">安っぽく見える原因の半分は、色を決めていないことです。店の雰囲気を表す言葉と、内装の実物の名前を入れると、4つの組み合わせから1つが選ばれます。勝手に新しい色は作りません。</p>
+<input type="text" id="iroin" value="静か 木のあたたかみ 生活感がない 無垢のオーク材の床 白い漆喰の壁">
+<button id="irogo">配色を決める</button>
+<div id="irokekka"></div>
+</section>
+
+<section>
+<h2>3. 架空の店のカルテから出てきたページ</h2>
+<p class="note">12の質問に答えたカルテ1枚から、機械が組んだページです。店・電話番号・リンクはすべて架空です。見出しの言葉だけをAIに書かせて、金額・時間・住所・並べる順番・配色は機械が決めています。</p>
+<iframe src="lp_mihon.html" title="架空の店のページの見本"></iframe>
+<p class="note">このページの点検結果は、入れ替え可能文 32.3%、どの店にもある言い方 0件、問い合わせの導線 7/7、見せる順番 5/5 でした。<a href="#" id="loadmihon">このページの文章を上の点検欄に入れる</a></p>
+</section>
+
+<section>
+<h2>実際に測った数字</h2>
+<p class="note">同じカルテ・同じAI（claude コマンド経由の sonnet）で、カルテをまるごと貼って「おしゃれで魅力的なページを作って」と頼むだけの場合と、この道具を通した場合を、3回ずつ比べました。</p>
+<table>
+<tr><th>見る所</th><th>まるごと頼むだけ（3回）</th><th>この道具を通す（3回）</th></tr>
+<tr><td>店名を差し替えても通る文の割合</td><td>64.4% / 50.7% / 57.3%</td><td><b>32.3% / 29.0% / 32.3%</b></td></tr>
+<tr><td>どの店にも書いてある言い方</td><td>0 / 2 / 1 件</td><td><b>0 / 0 / 0 件</b></td></tr>
+<tr><td>問い合わせの導線（7つ）</td><td>6 / 6 / 6（3回とも予約リンクが欠けた）</td><td><b>7 / 7 / 7</b></td></tr>
+<tr><td>見せる順番（並び順の正しい組）</td><td>1/6・6/10・4/10</td><td><b>9/10</b></td></tr>
+<tr><td>文字数</td><td>2,111 / 2,248 / 2,571 字</td><td>806 / 829 / 798 字</td></tr>
+</table>
+<p class="note">1回目は、返ってきたのが原稿ではなく作業報告でした。AIは勝手にファイルを1つ作り、本文はそこに書いていたので、そのファイルを点検した数字を載せています。<br>問い合わせ数・予約数・売上の変化は測っていません。測れる立場にありません。</p>
+</section>
+
+<footer>
+記事の見本ページです。店名・電話番号・リンクはすべて架空のものです。<br>
+点検の辞書24件のうち18件は著者が決めた基準で、出典はありません。残り6件は景品表示法の優良誤認・有利誤認の考え方を根拠にしています。<br>
+点検で止まらなかったことは、問い合わせが増えることを意味しません。
+</footer>
+</div>
+
+<script type="application/json" id="karte-json">{
+  "_chui": "架空の店です。電話番号・住所・URLはすべて架空のものに置き換えてあります。実在の店舗ではありません。",
+  "mise": {
+    "namae": "ヘアサロン コモレビ",
+    "gyoushu": "美容室",
+    "soogyoo": 2019,
+    "seki": 3,
+    "staff": 3,
+    "staff_uchiwake": "店主1人とスタッフ2人"
+  },
+  "basho": {
+    "chiiki": "千葉県船橋市",
+    "eki": "JR船橋駅",
+    "tokuho_fun": 8,
+    "tatemono": "住宅街の一階",
+    "chuushajou": "なし（近隣のコインパーキングまで徒歩2分）"
+  },
+  "fun_iki": {
+    "san_go": ["静か", "木のあたたかみ", "生活感がない"],
+    "sozai": ["無垢のオーク材の床", "白い漆喰の壁", "裸電球のペンダント照明", "木枠の鏡", "観葉植物が6鉢"]
+  },
+  "kite_hoshii": {
+    "nendai": "35歳から50歳",
+    "seibetsu": "女性",
+    "seikatsu": "小学生の子どもがいて、平日の10時から14時なら動ける",
+    "nayami": "白髪が出てきて、染め始めるかどうかで迷っている"
+  },
+  "kite_hoshikunai": [
+    "とにかく安く早くを一番に求める人",
+    "前日の夜に予約の変更が何度も入る人"
+  ],
+  "chigau_koto": [
+    "1人に2時間の枠を取り、同時に別の人を進めない",
+    "白髪を染めずに明るく見せるハイライトの施術をやる",
+    "奥の1席は仕切りがあり、子どもを連れて来られる"
+  ],
+  "nedan": [
+    { "menu": "カット", "en": 5500 },
+    { "menu": "白髪ぼかしハイライト", "en": 13200 },
+    { "menu": "ハイライトとカット", "en": 16500 }
+  ],
+  "yoyaku": {
+    "denwa": "047-000-0000",
+    "line": "https://example.invalid/komorebi-line",
+    "saito": "https://example.invalid/komorebi-hpb",
+    "shudan_setsumei": "LINEか電話。当日の空きはLINEのほうが早い"
+  },
+  "eigyou": {
+    "jikan": "9時30分から18時30分",
+    "teikyuu": "火曜と第3水曜"
+  },
+  "homerareru_kotoba": [
+    "ほかのお客さんがいなくて落ち着く",
+    "白髪は染めなくていいと言われたのが初めてだった",
+    "伸びてきても根元が目立たない"
+  ],
+  "komatte_iru": "ハイライトの問い合わせが来ない。来る人はカットだけで、1人あたりの金額が上がらない",
+  "shashin": { "maisuu": 12, "uchiwake": "店内4枚、施術後の髪6枚、店主1枚、外観1枚。すべてiPhoneで撮影" }
+}
+</script>
+<script type="text/plain" id="mihon-lp">白髪を染めるか迷う、平日昼に動ける母へ
+ヘアサロン コモレビ｜千葉県船橋市の美容室
+無垢のオーク材の床と白い漆喰の壁の店で、1人に2時間の枠を取り、同時に別の人を進めません。奥の1席は仕切りがあり、子どもを連れて来られます。
+こんな人に向いています
+小学生の子どもがいて、平日の昼に動ける方
+白髪が出てきて、染め始めるか迷っている方
+染めずに明るく見せる方法を知りたい方
+ほかの店と違うこと
+1人に2時間の枠を取り、同時に別の人を進めない
+白髪を染めずに明るく見せるハイライトの施術をやる
+奥の1席は仕切りがあり、子どもを連れて来られる
+内装は無垢のオーク材の床、白い漆喰の壁、裸電球のペンダント照明、木枠の鏡、観葉植物が6鉢です。
+3席ありますが、同時に入るのは2人までです。
+来た人によく言われること
+「ほかのお客さんがいなくて落ち着く」
+「白髪は染めなくていいと言われたのが初めてだった」
+「伸びてきても根元が目立たない」
+2019年に開いて、今年で8年目です。
+写真は12枚あります（店内4枚、施術後の髪6枚、店主1枚、外観1枚。すべてiPhoneで撮影）。
+料金
+カット 5,500円
+白髪ぼかしハイライト 13,200円
+ハイライトとカット 16,500円
+※ 表示は税込です。髪の長さによる追加はありません。
+とにかく安く早くを一番に求める方や、前日の夜に予約を何度も変える方には、合わないかもしれません。
+場所と営業時間
+千葉県船橋市・JR船橋駅から徒歩8分（住宅街の一階）
+営業時間 9時30分から18時30分
+定休日 火曜と第3水曜
+駐車場 なし（近隣のコインパーキングまで徒歩2分）
+予約の取り方
+LINEか電話。当日の空きはLINEのほうが早い
+電話 047-000-0000
+LINEで予約する https://example.invalid/komorebi-line
+予約サイトから https://example.invalid/komorebi-hpb</script>
+<script>var module = { exports: {} };</script>
+<script src="kotoba_core.js"></script><script>window.T_KOTOBA=module.exports;module={exports:{}};</script>
+<script src="koyuu_core.js"></script><script>window.T_KOYUU=module.exports;module={exports:{}};</script>
+<script src="dousen_core.js"></script><script>window.T_DOUSEN=module.exports;module={exports:{}};</script>
+<script src="iro_core.js"></script><script>window.T_IRO=module.exports;module={exports:{}};</script>
+<script>
+// 架空の見本。どこにでもある書き方だけで作った美容室のページ
+const MIHON = `当サロンへようこそ
+
+アットホームな雰囲気の中で、お客様一人ひとりに寄り添った丁寧なカウンセリングを心がけております。
+経験豊富なスタイリストが、お客様の髪質やライフスタイルに合わせたナチュラルな仕上がりをご提案いたします。
+
+こだわりの薬剤と技術で、髪へのダメージを最小限に抑えます。
+洗練された空間で、上質なひとときをお過ごしください。
+日々の疲れを忘れられる癒しの空間をご用意しております。
+
+お客様第一の姿勢で、心を込めた施術をお届けします。
+初めての方も安心してご来店いただける、居心地のよいサロンです。
+どんな髪質でも必ずご満足いただける仕上がりをお約束します。
+
+トータルビューティーをサポートし、自分らしさを引き出すお手伝いをいたします。
+落ち着いた雰囲気の中で、リラックスしてお過ごしいただけます。
+
+ご予約・お問い合わせはお気軽にどうぞ。
+皆様のご来店を心よりお待ちしております。`;
+
+// 点検に使うカルテ（架空の店）。固有語の一覧はここから作られる
+const KARTE = JSON.parse(document.getElementById('karte-json').textContent);
+const MIHON_LP = document.getElementById('mihon-lp').textContent;
+
+const el = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const tagOtosu = s => /<[a-zA-Z!]/.test(s)
+  ? s.replace(/<style[\s\S]*?<\/style>/g,' ').replace(/<script[\s\S]*?<\/script>/g,' ').replace(/<[^>]+>/g,'\n').replace(/&nbsp;/g,' ').replace(/\n{2,}/g,'\n')
+  : s;
+
+function tenken(){
+  const nama = el('ta').value;
+  if(!nama.trim()){ el('kekka').className='hide'; return; }
+  const t = tagOtosu(nama);
+  const a = window.T_KOYUU.hantei(t, KARTE);
+  const b = window.T_KOTOBA.sagasu(t);
+  const c = window.T_DOUSEN.shiraberu(t);
+  const wari = a.irekae_wariai;
+  const kuu = wari === null ? '' : (wari >= 55 ? 'stop' : wari >= 35 ? 'warn' : 'ok');
+  const h = [];
+  h.push('<div class="cards">');
+  h.push(`<div class="card ${kuu}"><div class="n">${wari === null ? '—' : wari + '%'}</div><div class="l">店名を差し替えても通る文<br>（${a.irekae_suu} / ${a.bun_suu} 文・見出し${a.midashi_suu}行は除く）</div></div>`);
+  h.push(`<div class="card ${b.goukei >= 4 ? 'stop' : b.goukei >= 1 ? 'warn' : 'ok'}"><div class="n">${b.goukei}</div><div class="l">どの店にも書いてある言い方<br>（辞書${b.jisho_kensuu}件のうち）</div></div>`);
+  h.push(`<div class="card ${c.dousen_ari === 7 ? 'ok' : c.dousen_ari >= 5 ? 'warn' : 'stop'}"><div class="n">${c.dousen_ari}<span style="font-size:17px">/7</span></div><div class="l">問い合わせの導線</div></div>`);
+  h.push(`<div class="card ${c.junban_ari === 5 ? 'ok' : 'warn'}"><div class="n">${c.junban_ari}<span style="font-size:17px">/5</span></div><div class="l">見せる順番のブロック<br>（並び順の正しい組 ${c.junban_tadashii_kumi || '—'}）</div></div>`);
+  h.push('</div>');
+
+  if(a.irekae_bun.length){
+    h.push(`<h3>他店のページにそのまま貼れてしまう文（${a.irekae_bun.length}件）</h3><ul>`);
+    a.irekae_bun.slice(0,25).forEach(s => h.push(`<li class="bad">${esc(s)}</li>`));
+    h.push('</ul>');
+    if(a.irekae_bun.length > 25) h.push(`<p class="note">ほか ${a.irekae_bun.length - 25} 件は省略しました。</p>`);
+    h.push('<p class="note">この店にしか無い情報（店名・地域名・駅名・内装の実物の名前・メニュー名・言われた言葉・数字・電話番号・リンク）が1つも入っていない文を並べています。ゼロにする必要はありません。見本のページでも32%残ります。</p>');
+  } else {
+    h.push('<h3>他店に貼れてしまう文はありませんでした</h3>');
+  }
+
+  if(b.atari.length){
+    h.push(`<h3>どの店にも書いてある言い方（${b.goukei}件）</h3><ul>`);
+    b.atari.forEach(x => h.push(`<li class="bad"><span class="go">${esc(x.go)}${x.kaisuu>1?' ×'+x.kaisuu:''}</span>${esc(x.riyuu)}<br><span style="color:#1f7a68">書き換え: ${esc(x.kakikae)}</span><br><span style="font-size:12.5px;color:#55706d">根拠: ${esc(x.konkyo)}</span></li>`));
+    h.push('</ul>');
+  }
+
+  h.push('<h3>問い合わせの導線（7つ）</h3><ul>');
+  c.dousen.forEach(d => h.push(`<li class="${d.ari?'good':'bad'}">${d.ari?'あり':'<b>ありません</b>'}｜${esc(d.namae)}${d.ari?'':' — '+esc(d.naze)}</li>`));
+  h.push('</ul>');
+
+  h.push('<h3>見せる順番（この順に出てくるのが望ましい）</h3><ul>');
+  c.junban.forEach((j,i) => h.push(`<li class="${j.ari?'good':'bad'}">${i+1}. ${esc(j.namae)} — ${j.ari?`${j.ichi}文字目に出ています`:'<b>見つかりません</b>'}</li>`));
+  h.push('</ul>');
+  h.push(`<p class="note">貼った文字数 ${t.replace(/\s/g,'').length} 字。固有語の一覧は架空の店のカルテから作っています。自分の店で使うときは、カルテの中身を自分の店に書き換えてください（やり方は記事の本編にあります）。</p>`);
+
+  el('kekka').className='';
+  el('kekka').innerHTML = h.join('');
+}
+
+function iroKimeru(){
+  const go = el('iroin').value.split(/[\s、,・]+/).filter(Boolean);
+  const r = window.T_IRO.erabu(go, []);
+  const c = r.iro;
+  el('irokekka').innerHTML = `<div class="cards"><div class="card ok"><div class="n" style="font-size:20px">${esc(r.namae)}</div><div class="l">${esc(r.riyuu)}</div></div></div>
+  <p style="margin-top:12px">${Object.entries(c).map(([k,v])=>`<span class="sw" style="background:${v}" title="${k}"></span>`).join('')}<span style="font-size:13px;color:#55706d">${Object.values(c).join(' / ')}</span></p>
+  <p class="note">ほかの組み合わせの点数: ${r.hoka.map(x=>`${esc(x.namae)} ${x.ten}`).join(' / ')}。当たった語: ${r.atatta_go.length?esc(r.atatta_go.join('・')):'なし'}</p>`;
+}
+
+el('go').onclick = tenken;
+el('reset').onclick = () => { el('ta').value = MIHON; tenken(); };
+el('irogo').onclick = iroKimeru;
+el('loadmihon').onclick = e => { e.preventDefault(); el('ta').value = MIHON_LP; tenken(); window.scrollTo({top:0,behavior:'smooth'}); };
+el('ta').value = MIHON;
+tenken();
+iroKimeru();
+</script>
+</body></html>
